@@ -1,0 +1,60 @@
+# Copy this to config.toml and edit. Nothing here is read until you do.
+
+[gauge]
+# Gauge ID from the NOAA URL: https://water.noaa.gov/gauges/SMCT2 -> "SMCT2"
+id = "SMCT2"
+
+# Warn on stderr if the newest reading is older than this. Comment out to disable.
+# Catches the silent failure where the sensor goes offline and you assume no news
+# is good news.
+stale_hours = 6
+
+[thresholds]
+# Alert when the gauge goes ABOVE high or BELOW low. Both are optional --
+# comment one out to watch a single direction. Units match the gauge:
+# SMCT2 reports pool elevation in feet (~889 ft as of July 2026;
+# NOAA calls 909 ft normal, 943 ft action/minor flood, 945 ft major).
+high = 909.0
+low = 880.0
+
+# How far back inside the range it must come before "back to normal" fires, and
+# before the same alert can fire again. Without this, a gauge sitting exactly on
+# 909.0 and bobbing by an inch would alert on every single run.
+hysteresis = 0.5
+
+[notify]
+# One of: "ntfy", "pushover", "email"
+method = "ntfy"
+
+# Send a follow-up when it returns to the normal range. Set false for alerts only.
+on_return_to_normal = true
+
+# --- ntfy: free, no signup, iOS + Android app --------------------------------
+# 1. Install "ntfy" from the App Store / Play Store.
+# 2. Make up a topic name and put it below.
+# 3. Subscribe to that exact name in the app.
+#
+# The topic name IS the password: anyone who knows it can read your alerts and
+# send you fake ones. Use something unguessable, not "canyon-lake".
+[notify.ntfy]
+topic = "canyon-lake-a7f3k9x2-CHANGE-ME"
+server = "https://ntfy.sh"
+tags = "ocean"                                   # emoji shown on the notification
+# click = "https://water.noaa.gov/gauges/SMCT2"  # URL opened when tapped
+# token = "tk_..."                               # only for protected/self-hosted
+
+# --- pushover: $5 one-time per platform, more polished -----------------------
+[notify.pushover]
+user_key = ""
+app_token = ""
+
+# --- email -------------------------------------------------------------------
+# Gmail needs an app password (myaccount.google.com/apppasswords), not your
+# login password, and that requires 2FA on the account.
+[notify.email]
+smtp_host = "smtp.gmail.com"
+smtp_port = 587
+username = "you@gmail.com"
+password = ""
+from = "you@gmail.com"
+to = ["you@gmail.com"]

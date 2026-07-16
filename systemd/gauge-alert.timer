@@ -1,0 +1,13 @@
+[Unit]
+Description=Check NOAA gauge every 15 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+# Spread the load a little so every user of this script doesn't hit NOAA at :00.
+RandomizedDelaySec=60
+# Fire immediately if the machine was asleep when a run was due.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

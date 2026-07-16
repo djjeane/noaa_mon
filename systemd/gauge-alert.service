@@ -1,0 +1,10 @@
+[Unit]
+Description=Check NOAA gauge and notify if out of range
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Change this to wherever you cloned it.
+WorkingDirectory=%h/src/gauge_email
+ExecStart=%h/src/gauge_email/gauge_alert.py --config %h/src/gauge_email/config.toml
